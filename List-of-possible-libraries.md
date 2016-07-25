@@ -24,6 +24,7 @@ Here's a collection of all the possible relevant libraries we could use:
 - Github https://github.com/ueberauth/ueberauth_github
 - Slack https://github.com/ueberauth/ueberauth_slack
 
+Some additional libraries that we may want to consider:
 
 - Date/time https://github.com/bitwalker/timex
 - Date/time library https://github.com/lau/calendar
