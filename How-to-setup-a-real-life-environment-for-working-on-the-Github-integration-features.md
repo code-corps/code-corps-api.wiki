@@ -128,7 +128,7 @@ You should now be ready to start receiving webhooks.
 
 - In your first console tab, go to `code-corps-ember` and run `ember s`
 - In your second console tab, go to `code-corps-api` and run `mix phoenix.server`
-- In your third console tab, go to `code-corps-api` and run `http://github.begedincoderly.ultrahook.com -> http://api.lvh.me:4000/webhooks/github`
+- In your third console tab, go to `code-corps-api` and run `ultrahook github http://api.lvh.me:4000/webhooks/github`
 
 ## Use it
 
