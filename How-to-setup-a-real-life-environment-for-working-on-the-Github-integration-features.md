@@ -41,6 +41,11 @@ At the moment of writing this, we make use of and require the following permissi
 
 - Issues - Read & Write (Issues and Issue comments)
 
+## Subscribe to events
+
+- Issues 
+- Issue comment
+
 ## Where can this app be installed
 
 For your own testing and development, you should be fine with picking "only on this account". However, there may be specific test cases or features where you might be interested in doing more. 
@@ -96,7 +101,7 @@ Before you run the API with `mix phoenix.server`, you still need to `source .env
 
 This one is much simpler. All you need to do is copy your app client id into `code-corps-ember/config/environment.js`, under `ENV.github.clientId` and you're good to go. 
 
-Then, copy your actual app url into `environment.js` as well, under `ENV.github.appId`. For example, since I named my app `IntegrationTesting`, it's url is `https://github.com/apps/integrationtesting`.
+Then, copy your actual app url into `environment.js` as well, under `ENV.github.appId` and `ENV.github.appUrl`. For example, since I named my app `IntegrationTesting`, it's url is `https://github.com/apps/integrationtesting`.
 
 Now run `ember s` to.
 
