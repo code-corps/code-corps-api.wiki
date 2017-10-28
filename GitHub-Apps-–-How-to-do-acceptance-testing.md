@@ -6,4 +6,4 @@ In your `.env.example` you should see a number of `GITHUB_TEST_` environment var
 
 These acceptance tests will run on Circle by specifying to include tasks with the tag `@acceptance: true`.
 
-If you're not a volunteer, you can run these acceptance tests locally with `mix test.acceptance`. You'll need to acquire the credentials from the Code Corps Testing GitHub App, Base64 encode the PEM file, and place all the credentials in your `.env`.
+If you're not a volunteer, you can run these acceptance tests locally with `mix test.acceptance`. You'll need to acquire the credentials from the Code Corps Testing GitHub App, Base64 encode the PEM file, and place all the credentials in your `.env`. These credentials will also need to be available on Circle for the tests to run properly. If you're seeing acceptance tests fail, it's likely that the data has changed in the stub `github-app-testing` repository or you're missing credentials.
