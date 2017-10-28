@@ -1,5 +1,3 @@
-# GitHub App acceptance testing
-
 For testing GitHub apps, we've created a private repository called `github-app-testing` in the `@coderly` account.
 
 The `github-app-testing` repo contains stub issues, pull requests, and comments that allow us to do acceptance testing. The repo is private _solely_ because we assert certain things in tests that could break were the repository public.
