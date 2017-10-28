@@ -1,1 +1,1 @@
-Welcome to the code-corps-phoenix wiki!
+You can access a list of helpful pages in the right sidebar.
