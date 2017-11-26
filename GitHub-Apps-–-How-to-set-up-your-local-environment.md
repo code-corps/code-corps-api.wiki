@@ -16,18 +16,20 @@ If you're currently signed in to GitHub, the interface to create a new app is re
 
 To get there manually
 - Navigate to your profile settings
+- Click "Developer Settings" in the sidebar
 - Click "Github Apps" in the sidebar
-- Click "Register new GitHub App"
+- Click the "New GitHub App" button
 
 ## Information to fill out
 
-Most of the fields here are optional, but the follow fields are required:
+Most of the fields here are optional, but the following fields are required:
 
-- Homepage URL: `http://localhost:4200`
-- User authorization callback URL: `http://localhost:4200/oauth/github`
-- Setup URL: (leave blank)
-- Webhook URL: `https://localhost:4000/webhooks/github`
-- Webhooks secret: (leave blank)
+- **Title**: Since the title needs to be unique across GitHub, we recommend setting the value based on your GitHub username, such as `code-corps-local-YOUR_USERNAME`
+- **Homepage URL**: `http://localhost:4200`
+- **User authorization callback URL**: `http://localhost:4200/oauth/github`
+- **Setup URL**: (leave blank)
+- **Webhook URL**: `https://localhost:4000/webhooks/github`
+- **Webhooks secret**: (leave blank)
 
 > NOTE: These values may change in the future.
 >
@@ -70,13 +72,13 @@ Subscribe to all of the events available.
 
 ## Where can this app be installed?
 
-For your own testing and development, you should be fine with picking "only on this account". However, there may be specific test cases or features where you might be interested in doing more. 
+For your own testing and development, you should be fine with picking **Only on this account**. However, there may be specific test cases or features where you might be interested in doing more. 
 
-Just consider "only on this account" the default for now.
+Just consider **Only on this account** the default for now.
 
 ## Submit
 
-Once you fill out the information above, everything else you can fill out however you please. Since the title needs to be unique, we recommend something based on your GitHub username, such as `code-corps-local-joshsmith`.
+Once you fill out the information above, everything else you can fill out however you please and press "Create GitHub App".
 
 ## Keys
 
