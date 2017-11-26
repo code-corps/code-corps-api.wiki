@@ -25,25 +25,23 @@ To get there manually
 Most of the fields here are optional, but the following fields are required:
 
 - **Title**: Since the title needs to be unique across GitHub, we recommend setting the value based on your GitHub username, such as `code-corps-local-YOUR_USERNAME`
+
 - **Homepage URL**: `http://localhost:4200`
+> Must match whichever address you use to access the `code-corps-ember` application when running `ember s`.
+
 - **User authorization callback URL**: `http://localhost:4200/oauth/github`
+> Must match the OAuth redirection route of the Ember application. You can dig through the router or search `code-corps-ember/config/environment.js` for `ENV.github.redirectUri`.
+
 - **Setup URL**: (leave blank)
+> May match the Ember route for integration setup. We haven't decided at the moment of writing; for now, leave it blank.
+
 - **Webhook URL**: `https://localhost:4000/webhooks/github`
+> Must match the API webhook route found in `code-corps-api/web/router.ex`
+
 - **Webhooks secret**: (leave blank)
+> May match a value set in the API in the future.
 
 > NOTE: These values may change in the future.
->
-> We'll try to keep this document up to date. But to find these values yourself:
->
-> The "Homepage URL" needs to match whichever address you use to access the `code-corps-ember` application when running `ember s`.
-> 
-> The "User authorization callback URL" needs to match the OAuth redirection route of the Ember application. You can dig through the router or search `code-corps-ember/config/environment.js` for `ENV.github.redirectUri`.
->
-> The "Setup URL" should be set to the Ember route for integration setup. We haven't decided on this yet at the moment of writing, but for now, you can set it to http://localhost:4200/oauth/github, same as the `user authorization callback url`
->
-> The "Webhook URL" should match the API webhook route found in `code-corps-api/web/router.ex`
->
-> The "webhooks secret" field is currently unused.
 
 ## Permissions
 
