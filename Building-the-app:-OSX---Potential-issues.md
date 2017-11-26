@@ -1,5 +1,3 @@
-# Introduction
-
 The following outlines some possible build issues seen by users in the past on Mac OSX.
 
 Each issue happens following a run of:
