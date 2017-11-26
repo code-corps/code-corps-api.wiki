@@ -5,10 +5,10 @@ But when developing you'll likely want to actually call the real GitHub API.
 For that, we need to do one major and a couple of minor things. We need to:
 
 1. Create a test GitHub App.
-2. Place some of your newly created app's keys in your `.env` file in your `code-corps-api` directory.
-3. Place some of your app's keys in the `config/environment.js` file in `code-corps-ember`.
+2. Place some of your GitHub App's keys in your `.env` file in your `code-corps-api` directory.
+3. Place other keys in the `config/environment.js` file in `code-corps-ember`.
 4. Create at least one test repo to work with.
-5. Setup Ultrahook to receive webhooks locally. 
+5. Set up Ultrahook to receive webhooks locally. 
 
 # Create a test GitHub App
 
