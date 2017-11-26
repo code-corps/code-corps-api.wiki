@@ -14,7 +14,10 @@ For that, we need to do one major and a couple of minor things. We need to:
 
 If you're currently signed in to GitHub, the interface to create a new app is reachable from https://github.com/settings/apps/new. 
 
-To get there manually, navigate to your profile settings, click "Github Apps" in the sidebar, then click "Register new GitHub App".
+To get there manually
+- Navigate to your profile settings
+- Click "Github Apps" in the sidebar
+- Click "Register new GitHub App"
 
 ## Information to fill out
 
