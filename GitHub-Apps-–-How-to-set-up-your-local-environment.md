@@ -1,52 +1,71 @@
-To work with GitHub integrations, our tests use mocks. That's not ideal and in most case, you'll likely want to also do some manual testing with the GitHub API itself.
+To work with GitHub integrations, our tests use mocks.
+
+But when developing you'll likely want to actually call the real GitHub API.
 
 For that, we need to do one major and a couple of minor things. We need to:
 
-1. Set up a test GitHub App to work with.
-2. Get the app keys and put them in an `.ENV` file in the `code-corps-api` project folder.
-3. Get some of the app keys and also put them in the `config/environment.js` file in `code-corps-ember`
-4. Setup some test repos to work with.
+1. Create a test GitHub App.
+2. Place some of your newly created app's keys in your `.env` file in your `code-corps-api` directory.
+3. Place some of your app's keys in the `config/environment.js` file in `code-corps-ember`.
+4. Create at least one test repo to work with.
 5. Setup Ultrahook to receive webhooks locally. 
 
-# Set up a test GitHub App to work with
+# Create a test GitHub App
 
 If you're currently signed in to GitHub, the interface to create a new app is reachable from https://github.com/settings/apps/new. 
 
-If you want to reach it the old fashioned way, go to your profile settings, click "Github Apps" in the sidebar, then click "Register new GitHub App"
+To get there manually, navigate to your profile settings, click "Github Apps" in the sidebar, then click "Register new GitHub App".
 
 ## Information to fill out
 
-Most of the fields here, you can fill in whatever you'd like. Some, however, are important
+Most of the fields here are optional, but the follow fields are required:
 
-- the `homepage url` needs to be https://localhost:4200
-- the `user authorization callback url` needs to be http://localhost:4200/oauth/github
+- Homepage URL: `http://localhost:4200`
+- User authorization callback URL: `http://localhost:4200/oauth/github`
+- Setup URL: (leave blank)
+- Webhook URL: `https://localhost:4000/webhooks/github`
+- Webhooks secret: (leave blank)
 
-These two might change in the future. We would very much like them to stay the same, but you never know. 
-
-We'll try to keep this document up to date, but generally, the `homepage url` needs to match whichever address you go to to access the `code-corps-ember` application when you run it using `ember s`.
-
-Similarly, the `user authorization callback url` needs to match the oauth rout of the ember application. You can dig through the router to find out what it is, or, the easier approach, look into `code-corps-ember/config/environment.js`. The url is stored under `ENV.github.redirectUri`.
-
-The `setup URL` should be set to the ember route for integration setup. We haven't decided on this yet at the moment of writing, but for now, you can set it to http://localhost:4200/oauth/github, same as the `user authorization callback url`
-
-The `webhook URL` is also important. It needs to match up the API webhook route in your dev environment. At the moment, this url would be `https://localhost:4000/webhooks/github`. Again, this may change, but we'll strive for that not to happen and we'll try and keep this document up to date. 
-
-If we fail on both counts, you can always figure it out on your own, by looking at `code-corps-api/web/router.ex`
-
-Right now, we do not make use of the "webhooks secret" field, but it's likely we will in the future, so at that paint, we'll have to update this document.
+> NOTE: These values may change in the future.
+>
+> We'll try to keep this document up to date. But to find these values yourself:
+>
+> The "Homepage URL" needs to match whichever address you use to access the `code-corps-ember` application when running `ember s`.
+> 
+> The "User authorization callback URL" needs to match the OAuth redirection route of the Ember application. You can dig through the router or search `code-corps-ember/config/environment.js` for `ENV.github.redirectUri`.
+>
+> The "Setup URL" should be set to the Ember route for integration setup. We haven't decided on this yet at the moment of writing, but for now, you can set it to http://localhost:4200/oauth/github, same as the `user authorization callback url`
+>
+> The "Webhook URL" should match the API webhook route found in `code-corps-api/web/router.ex`
+>
+> The "webhooks secret" field is currently unused.
 
 ## Permissions
 
-At the moment of writing this, we make use of and require the following permissions
+At the moment of writing this, we make use of and require the following permissions:
 
-- Issues - Read & Write (Issues and Issue comments)
+- Read & write
+  - Repository administration
+  - Issues
+  - Pull requests
+  - Organization members
+
+- Read-only
+  - Commit statuses
+  - Deployments
+  - Repository contents
+
+- No access
+  - Pages
+  - Single file
+  - Repository projects
+  - Organization projects
 
 ## Subscribe to events
 
-- Issues 
-- Issue comment
+Subscribe to all of the events available.
 
-## Where can this app be installed
+## Where can this app be installed?
 
 For your own testing and development, you should be fine with picking "only on this account". However, there may be specific test cases or features where you might be interested in doing more. 
 
@@ -54,19 +73,22 @@ Just consider "only on this account" the default for now.
 
 ## Submit
 
-Once you fill out the information above, everything else you can fill out however you please. You might need to mess around with the title, since it needs to be unique.
-
-When you figure it out and submit, you'll have created your app.
+Once you fill out the information above, everything else you can fill out however you please. Since the title needs to be unique, we recommend something based on your GitHub username, such as `code-corps-local-joshsmith`.
 
 ## Keys
 
-Once you submit, you are left with an initial screen and a notification to generate your private key.
+Once you submit, you'll be asked to generate your private key.
 
-Before you do that, however, scroll to the bottom of that page and take note of your application client id and secret. You'll use both of these soon. 
+Before you do that, scroll to the bottom of the page and take note of your "OAuth Credentials":
 
-Also, to the right, under the UI to upload a logo, you'll have an `APP ID` field. Take note of that to.
+- **Client ID**
+- **Client secret**
 
-Now hit `generate private key` and you'll end up with a `.pem` file stored somewhere on your computer.
+You'll use both of these soon. 
+
+Under the UI to upload a logo, you should also take note of the **ID** field. Take note of that to.
+
+Now hit `Generate private key` to get a `.pem` file.
 
 You now have a `.pem` file, a client id and a secret key. It's time for the next step.
 
@@ -74,13 +96,13 @@ You now have a `.pem` file, a client id and a secret key. It's time for the next
 
 Go to your `code-corps-api` project folder. If you've used environment variables working on this project before, then you already have an `.env` file in this folder. If you have not, you need to create it, and the quickest way to do that is to use our `.env.example` file, which is part of the github repo, by copying it over:
 
-```
-$> cp .env.example .env
+```bash
+cp .env.example .env
 ```
 
 If you have it, or you have just created it, open it up in your editor of choice. To it, add the following 3 values:
 
-```
+```bash
 export GITHUB_APP_CLIENT_ID=<your app client id>
 export GITHUB_APP_CLIENT_SECRET=<your app client secret>
 export GITHUB_APP_ID=<your app id>
@@ -89,25 +111,33 @@ export GITHUB_APP_PEM=<base64 encoded contents of your pem file>
 
 ## How to get the `.pem` file contents
 
-That `.pem` file you downloaded? Open it up in your editor of choice. Copy all of it's contents into your clipboard.
+That `.pem` file you downloaded? Open it in your editor of choice. Copy all of its contents to your clipboard.
 
-Now go to https://www.base64encode.org/ and paste it into the first text area. Hit encode and the API you get is the base64 content you need to set as your `GITHUB_APP_PEM`
+Now go to https://www.base64encode.org/ and paste it into the first text area. Hit encode and the API you get is the base64 content you need to set as your `GITHUB_APP_PEM`.
 
-Ok, the `code-corps-api` environment is now fully set up.
+Before you run the API with `mix phoenix.server`, you still need to `source .env` from the console, so the keys will actually get added to your environment. You'll need to `source .env` any time you run your app.
 
-Before you run the API with `mix phoenix.server`, you still need to `source .env` from the console, so the keys will actually get added to your environment.
+Your `code-corps-api` environment is now fully set up!
 
 # Setting up `code-corps-ember` environment.
 
-This one is much simpler. All you need to do is copy your app client id into `code-corps-ember/config/environment.js`, under `ENV.github.clientId` and you're good to go. 
+This one is much simpler.
 
-Then, copy your actual app url into `environment.js` as well, under `ENV.github.appId` and `ENV.github.appUrl`. For example, since I named my app `IntegrationTesting`, it's url is `https://github.com/apps/integrationtesting`.
+Copy the following values from your GitHub App into the following keys in the `development` environment of `code-corps-ember/config/environment.js`:
 
-Now run `ember s` to.
+- **Public link**: `ENV.github.appUrl`
+- **ID**: `ENV.github.appId`
+- **Client ID**: `ENV.github.clientId`
+
+Now you can run `ember s` with your new values.
 
 # Setting up a test repo
 
-Not much to say about this one. Go to your repository list and create a new github repository. It can be completely blank, since right now, all we're dealing with in installing the app, and then later, creating issues and comments.
+You should create a test GitHub repository for your own testing purposes.
+
+Go to your repository list and create a new GitHub repository or just navigate to https://github.com/new.
+
+The repo's contents can be completely blank since right now we're only dealing with installing the app, and then later creating issues and comments.
 
 # Setting up webhooks with ultrahook
 
@@ -115,9 +145,9 @@ If you've used ultrahook before, then you already have an API key and it's set u
 
 If you haven't used it before, go to http://www.ultrahook.com/register. Fill out the information and follow the instructions.
 
-Keep in mind that, for some reason, once you register and get your API key, there is no way to log back in and get another one, so the one you got, you need to store somewhere.
+Remember to store your Ultrahook API key. There is no way to log back in and get another one.
 
-Once you do register, you get instructions on how to put your API key into `~/.ultrahook` and how to install the ultrahook gem. Do both:
+You'll get instructions on how to put your API key into `~/.ultrahook` and how to install the ultrahook gem. Do both:
 
 ```
 echo "api_key: <your api key>" > ~/.ultrahook
@@ -125,7 +155,6 @@ gem install ultrahook
 ```
 
 You should now be ready to start receiving webhooks. 
-
 
 # Getting it all running
 
@@ -137,9 +166,13 @@ You should now be ready to start receiving webhooks.
 
 ## Use it
 
-- Navigate your browser to the ember app at `https://localhost:4200`
-- Sign in as the seeded organization owning user provided by `code-corps-api`. Right now, this is `owner@codecorps.org` with the password `password`
-- If this is a freshly seeded dev database, you did not connect your user account with github yet. To do so, go to your user profile settings or navigate straight to http://localhost:4200/settings/integrations and go through that process first.
-- Once that part is done, navigate to the codecorps project page and basically mess around with the UI there, it's still in development.
+- Navigate your browser to the Ember app at `https://localhost:4200`
+- Sign in as the seeded organization owning user provided by `code-corps-api`. Right now, this is:
+  - email: `owner@codecorps.org` 
+  - password: `password`
+- If this is a freshly seeded development database, you have not connected your user account with GitHub yet. To do so, go to your user profile settings or navigate straight to http://localhost:4200/settings/integrations and connect your account.
+- Once connected with your account, you can connect a project to your new GitHub App.
 
-Really, that's all we can do right now. Once we add more features such as task and issue sync, we will be able to do more.
+# Questions? Problems?
+
+Please open an issue and we'll help you out.
